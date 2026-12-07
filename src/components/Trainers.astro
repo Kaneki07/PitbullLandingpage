@@ -33,14 +33,15 @@ import { trainers } from '../data/content';
           >
             <div class="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-surface-2 to-ink">
               <video
-                class="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                data-trainer-preview
+                class="pointer-events-none h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
                 autoplay
                 muted
                 loop
                 playsinline
                 preload="metadata"
                 poster={trainer.poster}
-                aria-label={`Video de ${trainer.name}`}
+                aria-hidden="true"
               >
                 <source src={trainer.video} type="video/mp4" />
               </video>
@@ -49,10 +50,24 @@ import { trainers } from '../data/content';
 
               <span class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur">
                 <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-red"></span>
-                Video preview
+                Vista previa
               </span>
 
-              <div class="absolute inset-x-0 bottom-0 p-5">
+              <button
+                type="button"
+                data-video-trigger
+                data-video-src={trainer.video}
+                data-video-name={trainer.name}
+                data-video-role={trainer.role}
+                aria-label={`Ver el video completo de ${trainer.name}`}
+                class="absolute inset-0 z-20 flex cursor-pointer items-center justify-center"
+              >
+                <span class="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white shadow-lg backdrop-blur transition duration-300 group-hover:scale-110 group-hover:border-brand-red-bright group-hover:bg-brand-red">
+                  <Icon name="play" size={26} fill="currentColor" strokeWidth={0} />
+                </span>
+              </button>
+
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 p-5">
                 <p class="text-[0.58rem] font-bold uppercase tracking-[0.24em] text-brand-red-bright">
                   {trainer.role}
                 </p>
@@ -69,8 +84,109 @@ import { trainers } from '../data/content';
     </div>
 
     <p class="reveal mt-8 text-center text-xs text-light/40">
-      Los videos se reproducen automáticamente en silencio. Pasa el cursor para
-      verlos en detalle.
+      Haz clic en cualquier entrenador para ver su video completo con sonido.
     </p>
   </div>
+
+  <dialog
+    id="trainer-video-modal"
+    aria-labelledby="trainer-video-name"
+    class="w-[min(92vw,64rem)] max-w-none rounded-2xl border-0 bg-transparent p-0 text-light"
+  >
+    <div class="overflow-hidden rounded-2xl border border-line bg-ink-soft shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
+        <div class="min-w-0">
+          <p
+            id="trainer-video-role"
+            class="text-[0.6rem] font-bold uppercase tracking-[0.24em] text-brand-red-bright"
+          >
+          </p>
+          <h3
+            id="trainer-video-name"
+            class="truncate text-xl uppercase text-white sm:text-2xl"
+          >
+          </h3>
+        </div>
+        <button
+          type="button"
+          data-video-close
+          aria-label="Cerrar video"
+          class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 text-white transition hover:border-brand-red hover:text-brand-red-bright"
+        >
+          <Icon name="x" size={20} />
+        </button>
+      </div>
+
+      <div class="flex items-center justify-center bg-black">
+        <video
+          id="trainer-video-player"
+          class="max-h-[75vh] w-auto max-w-full"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+    </div>
+  </dialog>
 </section>
+
+<style is:global>
+  #trainer-video-modal::backdrop {
+    background: rgba(4, 4, 6, 0.85);
+    backdrop-filter: blur(6px);
+  }
+</style>
+
+<script>
+  const modal = document.getElementById('trainer-video-modal');
+  const player = document.getElementById('trainer-video-player');
+  const nameEl = document.getElementById('trainer-video-name');
+  const roleEl = document.getElementById('trainer-video-role');
+  const closeButton = modal?.querySelector('[data-video-close]');
+  const triggers = document.querySelectorAll('[data-video-trigger]');
+  const previews = document.querySelectorAll('[data-trainer-preview]');
+
+  const closeModal = () => {
+    if (modal?.open) modal.close();
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!modal || !player) return;
+
+      player.src = trigger.dataset.videoSrc;
+      nameEl.textContent = trigger.dataset.videoName;
+      roleEl.textContent = trigger.dataset.videoRole;
+
+      previews.forEach((preview) => preview.pause());
+
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+
+      const playPromise = player.play();
+      if (playPromise?.catch) playPromise.catch(() => {});
+    });
+  });
+
+  closeButton?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  modal?.addEventListener('close', () => {
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+
+    previews.forEach((preview) => {
+      const playPromise = preview.play();
+      if (playPromise?.catch) playPromise.catch(() => {});
+    });
+  });
+</script>
