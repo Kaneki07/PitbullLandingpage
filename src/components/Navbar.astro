@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import MobileMenu from './MobileMenu.jsx';
+import { site } from '../config/site';
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-40 transition-all duration-300"
+>
+  <div class="container-x">
+    <div class="flex h-20 items-center justify-between gap-4">
+      <a href="#inicio" class="group flex items-center gap-3" aria-label={site.name}>
+        <img
+          src="/logos/LogoAmericanPitbullGymBlanco.jpeg"
+          alt={`Logo de ${site.name}`}
+          width="48"
+          height="48"
+          class="h-11 w-11 rounded-xl bg-white object-cover ring-2 ring-brand-red/60 transition group-hover:ring-brand-red sm:h-12 sm:w-12"
+        />
+        <span class="leading-none">
+          <span class="block font-display text-sm tracking-wide text-white sm:text-lg">
+            {site.brand}
+          </span>
+          <span class="mt-0.5 block text-[0.55rem] font-bold uppercase tracking-[0.42em] text-brand-red-bright">
+            {site.brandAccent}
+          </span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 xl:flex" aria-label="Navegación principal">
+        {
+          site.nav.map((item) => (
+            <a
+              href={item.href}
+              data-nav-link
+              class="nav-link text-sm font-semibold text-light/70 transition hover:text-white"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden items-center gap-3 xl:flex">
+        <a
+          href={site.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de American Pitbull Gym"
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-light/80 transition hover:border-brand-red hover:text-brand-red-bright"
+        >
+          <Icon name="instagram" size={20} />
+        </a>
+        <a href="#precios" class="btn btn-primary">
+          Únete ahora
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="xl:hidden">
+        <MobileMenu
+          links={site.nav}
+          instagram={site.instagram}
+          whatsapp={site.whatsapp}
+          client:load
+        />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const scrolledClasses = [
+    'bg-ink/85',
+    'backdrop-blur-xl',
+    'border-b',
+    'border-white/10',
+    'shadow-lg',
+    'shadow-black/30',
+  ];
+
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+  const sections = navLinks
+    .map((link) => ({
+      link,
+      section: document.querySelector(link.getAttribute('href')),
+    }))
+    .filter((item) => item.section);
+
+  const updateActiveNav = () => {
+    let current = sections[0]?.section ?? null;
+
+    for (const { section } of sections) {
+      if (section.getBoundingClientRect().top <= 140) current = section;
+    }
+
+    for (const { link, section } of sections) {
+      const isActive = section === current;
+      link.classList.toggle('text-white', isActive);
+      link.classList.toggle('text-light/70', !isActive);
+      link.dataset.active = isActive ? 'true' : 'false';
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  };
+
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 24) {
+      header.classList.add(...scrolledClasses);
+    } else {
+      header.classList.remove(...scrolledClasses);
+    }
+    updateActiveNav();
+  };
+
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

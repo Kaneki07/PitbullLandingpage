@@ -1,0 +1,150 @@
+---
+import Icon from './Icon.astro';
+import GoogleLogo from './GoogleLogo.astro';
+import SectionHeading from './SectionHeading.astro';
+import { testimonials } from '../data/content';
+import { site } from '../config/site';
+import { getGoogleReviews } from '../lib/googleReviews';
+
+const apiKey = import.meta.env.GOOGLE_PLACES_API_KEY;
+const placeId = import.meta.env.GOOGLE_PLACE_ID ?? site.googlePlaceId;
+
+const google = apiKey && placeId ? await getGoogleReviews({ placeId, apiKey }) : null;
+
+const hasGoogle = Boolean(google && google.reviews.length);
+
+const reviews = hasGoogle
+  ? google.reviews.slice(0, 3)
+  : testimonials.map((testimonial) => ({
+      name: testimonial.name,
+      initials: testimonial.initials,
+      photo: null,
+      rating: 5,
+      quote: testimonial.quote,
+      relativeTime: testimonial.role,
+    }));
+
+const reviewsUrl =
+  google?.mapsUrl ??
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
+
+const averageRating = hasGoogle && typeof google.rating === 'number' ? google.rating : null;
+const totalReviews = hasGoogle ? google.total : 0;
+
+const eyebrow = hasGoogle ? 'Reseñas de Google' : 'Testimonios';
+const subtitle = hasGoogle
+  ? 'Opiniones reales verificadas por Google de personas que entrenan con nosotros.'
+  : 'Historias reales de personas que decidieron entrenar en serio y no mirar atrás.';
+---
+
+<section class="relative border-y border-line bg-ink-soft py-20 sm:py-28">
+  <div class="container-x">
+    <SectionHeading
+      eyebrow={eyebrow}
+      title="Lo que dicen nuestros atletas"
+      subtitle={subtitle}
+    />
+
+    {
+      hasGoogle && (
+        <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-6 py-5">
+          <span class="flex items-center gap-2 text-sm font-bold text-white">
+            <GoogleLogo size={22} />
+            Google
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="font-display text-3xl leading-none text-white">
+              {averageRating != null ? averageRating.toFixed(1) : ''}
+            </span>
+            <span class="flex gap-0.5">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Icon
+                  name="star"
+                  size={16}
+                  fill="currentColor"
+                  class={
+                    averageRating != null && index < Math.round(averageRating)
+                      ? 'text-brand-red-bright'
+                      : 'text-white/15'
+                  }
+                />
+              ))}
+            </span>
+          </span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-light/50">
+            {totalReviews} reseñas
+          </span>
+        </div>
+      )
+    }
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        reviews.map((review, index) => (
+          <figure
+            class="reveal relative flex flex-col rounded-2xl border border-line bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-red/40"
+            style={`animation-delay: ${index * 80}ms`}
+          >
+            <div class="flex items-center justify-between">
+              <Icon name="quote" size={34} fill="currentColor" class="text-brand-red/30" />
+              {hasGoogle && <GoogleLogo size={18} class="opacity-80" />}
+            </div>
+
+            <div class="mt-4 flex gap-1">
+              {Array.from({ length: 5 }).map((_, starIndex) => (
+                <Icon
+                  name="star"
+                  size={16}
+                  fill="currentColor"
+                  class={
+                    starIndex < Math.round(review.rating)
+                      ? 'text-brand-red-bright'
+                      : 'text-white/15'
+                  }
+                />
+              ))}
+            </div>
+
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-light/75">
+              “{review.quote}”
+            </blockquote>
+
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5">
+              {review.photo ? (
+                <img
+                  src={review.photo}
+                  alt=""
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-11 w-11 rounded-full object-cover"
+                />
+              ) : (
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-red to-brand-blue font-display text-sm text-white">
+                  {review.initials}
+                </span>
+              )}
+              <span>
+                <span class="block text-sm font-bold text-white">{review.name}</span>
+                <span class="block text-xs text-light/50">{review.relativeTime}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="reveal mt-8 text-center">
+      <a
+        href={reviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+      >
+        <GoogleLogo size={18} />
+        {hasGoogle ? 'Ver todas las reseñas en Google' : 'Ver reseñas en Google'}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { features } from '../data/content';
+---
+
+<section class="relative overflow-hidden border-y border-line bg-ink-soft py-20 sm:py-28">
+  <div
+    class="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none font-display text-[12rem] uppercase leading-none text-white/[0.02] lg:block"
+    aria-hidden="true"
+  >
+    PITBULL
+  </div>
+
+  <div class="container-x">
+    <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div class="reveal">
+        <SectionHeading align="left" eyebrow="Por qué elegirnos">
+          La diferencia <span class="text-brand-red-bright">Pitbull</span>
+        </SectionHeading>
+
+        <p class="mt-6 max-w-md text-base leading-relaxed text-light/65">
+          No somos un gimnasio más. Somos el lugar donde la disciplina se convierte
+          en resultados y cada entrenamiento te acerca a tu mejor versión.
+        </p>
+
+        <a href="#precios" class="btn btn-primary mt-8">
+          Quiero entrenar aquí
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          features.map((feature, index) => (
+            <div
+              class="reveal group rounded-xl border border-transparent bg-surface/60 p-5 transition duration-300 hover:border-brand-red/40 hover:bg-surface"
+              style={`animation-delay: ${index * 60}ms`}
+            >
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-blue/20 text-brand-blue-bright transition group-hover:bg-brand-red/20 group-hover:text-brand-red-bright">
+                  <Icon name={feature.icon} size={20} />
+                </span>
+                <h3 class="text-sm font-bold uppercase tracking-wide text-white">
+                  {feature.title}
+                </h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-light/55">{feature.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

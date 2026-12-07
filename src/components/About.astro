@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../config/site';
+
+const points = [
+  'Entrenadores que te acompañan en cada repetición.',
+  'Equipos para principiantes y avanzados.',
+  'Un ambiente que te reta a dar más.',
+];
+---
+
+<section id="nosotros" class="relative overflow-hidden py-20 sm:py-28">
+  <div class="diagonal-stripes absolute inset-0 -z-10 opacity-40"></div>
+
+  <div class="container-x">
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div class="reveal relative mx-auto w-full max-w-lg lg:mx-0">
+        <div
+          class="absolute -left-6 -top-6 h-24 w-24 rounded-2xl border border-brand-red/40 bg-brand-red/10"
+        >
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl border border-line">
+          <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+            alt="Atleta entrenando en American Pitbull Gym"
+            class="aspect-[4/5] w-full object-cover"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"
+          >
+          </div>
+        </div>
+
+        <div
+          class="absolute -bottom-6 -right-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-ink shadow-2xl shadow-black/50 sm:block"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80"
+            alt="Entrenamiento de fuerza"
+            class="aspect-square w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+
+        <div
+          class="absolute left-4 top-4 rounded-xl bg-brand-red px-4 py-3 shadow-lg shadow-brand-red/30"
+        >
+          <p class="font-display text-2xl leading-none text-white">35</p>
+          <p class="mt-1 text-[0.58rem] font-bold uppercase tracking-widest text-white/80">
+            Años de servicio
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <SectionHeading align="left" eyebrow="Sobre nosotros">
+          Más que un gimnasio,<br />
+          una familia de <span class="text-brand-red-bright">guerreros</span>
+        </SectionHeading>
+
+        <p class="mt-6 text-base leading-relaxed text-light/70">
+          En {site.name} llevamos 35 años creyendo que el verdadero cambio nace de la
+          disciplina y la constancia. Por eso creamos un espacio donde cada persona,
+          sin importar su nivel, encuentra el apoyo para superarse.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-light/60">
+          Contamos con equipos de calidad, un equipo de 3 entrenadores de planta y una
+          comunidad que te impulsa. Aquí no vienes a rendirte: vienes a forjar tu
+          mejor versión.
+        </p>
+
+        <ul class="mt-8 space-y-4">
+          {
+            points.map((point) => (
+              <li class="flex items-start gap-3 text-sm text-light/80">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red/15 text-brand-red-bright">
+                  <Icon name="check" size={14} strokeWidth={3} />
+                </span>
+                {point}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="#precios" class="btn btn-primary">
+            Conoce nuestros planes
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            <Icon name="instagram" size={18} />
+            Síguenos
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

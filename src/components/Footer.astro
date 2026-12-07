@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-ink-soft">
+  <div class="container-x py-14">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div>
+        <a href="#inicio" class="flex items-center gap-3">
+          <img
+            src="/logos/LogoAmericanPitbullGymBlanco.jpeg"
+            alt={`Logo de ${site.name}`}
+            width="52"
+            height="52"
+            class="h-12 w-12 rounded-xl bg-white object-cover ring-2 ring-brand-red/60"
+          />
+          <span class="leading-none">
+            <span class="block font-display text-lg tracking-wide text-white">
+              {site.brand}
+            </span>
+            <span
+              class="mt-0.5 block text-[0.55rem] font-bold uppercase tracking-[0.42em] text-brand-red-bright"
+            >
+              {site.brandAccent}
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-light/50">
+          {site.tagline} El lugar donde la disciplina se convierte en resultados.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          <a
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-light/70 transition hover:border-[#25D366] hover:text-[#25D366]"
+          >
+            <Icon name="whatsapp" size={15} fill="currentColor" strokeWidth={0} />
+            {site.whatsappNumber}
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-light/70 transition hover:border-brand-red hover:text-brand-red-bright"
+          >
+            <Icon name="instagram" size={16} />
+            {site.instagramHandle}
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">
+          Navegación
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {
+            site.nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm text-light/55 transition hover:text-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">
+          Membresía
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-light/55">
+          <li>Primer pago: ${site.pricing.firstPayment}</li>
+          <li>Luego: ${site.pricing.monthly} / mes</li>
+          <li>Precios en {site.pricing.currency}</li>
+        </ul>
+
+        <a
+          href={site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary mt-6"
+        >
+          <Icon name="whatsapp" size={18} fill="currentColor" strokeWidth={0} />
+          Únete ahora
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div
+      class="container-x flex flex-col items-center justify-between gap-3 py-6 text-center text-xs text-light/40 sm:flex-row sm:text-left"
+    >
+      <p>© {year} {site.name}. Todos los derechos reservados.</p>
+      <p class="font-semibold uppercase tracking-[0.2em] text-light/30">
+        Fuerza · Disciplina · Actitud
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+---
+
+<div
+  class="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6"
+>
+  <a
+    href={site.instagram}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram de American Pitbull Gym"
+    class="group flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-ink-soft/90 text-light/80 shadow-lg shadow-black/40 backdrop-blur transition hover:border-brand-red hover:text-brand-red-bright"
+  >
+    <Icon name="instagram" size={22} />
+  </a>
+
+  <a
+    href={site.whatsapp}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escríbenos por WhatsApp"
+    class="group flex h-14 items-center rounded-full bg-[#25D366] px-4 text-white shadow-[0_18px_45px_-18px_rgba(37,211,102,0.8)] transition-all duration-300 hover:scale-[1.03] hover:pr-5"
+  >
+    <Icon
+      name="whatsapp"
+      size={26}
+      fill="currentColor"
+      strokeWidth={0}
+      class="shrink-0"
+    />
+    <span
+      class="max-w-0 overflow-hidden whitespace-nowrap text-xs font-bold uppercase tracking-wider opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-[8rem] group-hover:opacity-100"
+    >
+      Escríbenos
+    </span>
+  </a>
+</div>

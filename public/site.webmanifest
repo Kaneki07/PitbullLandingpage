@@ -1,0 +1,23 @@
+{
+  "name": "American Pitbull Gym",
+  "short_name": "Pitbull Gym",
+  "description": "35 años forjando fuerza, disciplina y actitud. Entrena en American Pitbull Gym.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    {
+      "src": "/logos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+export const site = {
+  name: 'American Pitbull Gym',
+  brand: 'AMERICAN PITBULL',
+  brandAccent: 'GYM',
+  tagline: 'Fuerza. Disciplina. Actitud.',
+  description:
+    'American Pitbull Gym: 35 años de experiencia en entrenamiento de fuerza y funcional para todos los niveles. Primer pago de $35 (inscripción + primera mensualidad) y luego $30 al mes. Forja tu mejor versión.',
+  instagram: 'https://www.instagram.com/americanpitbull.gym/',
+  instagramHandle: '@americanpitbull.gym',
+  instagramDm: 'https://ig.me/m/americanpitbull.gym',
+  whatsapp: 'https://wa.me/584148070849',
+  whatsappNumber: '+58 414-807-0849',
+  mapQuery: 'American Pitbull Gym',
+  googlePlaceId: '',
+  pricing: {
+    monthly: 30,
+    registration: 5,
+    firstPayment: 35,
+    currency: 'USD',
+  },
+  hours: [
+    { days: 'Lunes a Viernes', time: '6:00 AM – 9:00 PM' },
+    { days: 'Sábados', time: 'Cerrado' },
+    { days: 'Domingos', time: 'Cerrado' },
+  ],
+  nav: [
+    { label: 'Inicio', href: '#inicio' },
+    { label: 'Nosotros', href: '#nosotros' },
+    { label: 'Servicios', href: '#servicios' },
+    { label: 'Entrenadores', href: '#entrenadores' },
+    { label: 'Precios', href: '#precios' },
+    { label: 'Galería', href: '#galeria' },
+    { label: 'Contacto', href: '#contacto' },
+  ],
+};

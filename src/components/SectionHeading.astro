@@ -1,0 +1,38 @@
+---
+const {
+  eyebrow,
+  title = '',
+  subtitle = '',
+  align = 'center',
+  class: className = '',
+} = Astro.props;
+
+const alignment =
+  align === 'left'
+    ? 'items-start text-left'
+    : 'items-center text-center mx-auto';
+---
+
+<div class={`reveal flex flex-col ${alignment} ${className}`}>
+  <span
+    class="flex items-center gap-3 text-[0.66rem] font-bold uppercase tracking-[0.3em] text-brand-red-bright"
+  >
+    <span class="h-px w-8 bg-brand-red"></span>
+    {eyebrow}
+    {align === 'center' && <span class="h-px w-8 bg-brand-red"></span>}
+  </span>
+
+  <h2
+    class="mt-4 max-w-3xl font-display text-4xl uppercase leading-[0.95] text-white sm:text-5xl lg:text-[3.4rem]"
+  >
+    <slot>{title}</slot>
+  </h2>
+
+  {
+    subtitle && (
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-light/60 sm:text-base">
+        {subtitle}
+      </p>
+    )
+  }
+</div>

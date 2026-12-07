@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+const words = [
+  'Fuerza',
+  'Disciplina',
+  'Actitud',
+  'Resultados',
+  'Comunidad',
+  'Potencia',
+];
+---
+
+<section aria-hidden="true" class="border-y border-white/10 bg-brand-red">
+  <div class="overflow-hidden py-4">
+    <div class="flex w-max animate-marquee">
+      {
+        [0, 1].map(() => (
+          <div class="flex items-center">
+            {words.map((word) => (
+              <span class="flex items-center gap-6 px-6 font-display text-lg uppercase tracking-wider text-white">
+                {word}
+                <Icon name="star" size={12} class="text-white/60" fill="currentColor" />
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

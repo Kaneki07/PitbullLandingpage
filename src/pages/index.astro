@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import StatsSection from '../components/StatsSection.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Trainers from '../components/Trainers.astro';
+import Features from '../components/Features.astro';
+import Pricing from '../components/Pricing.astro';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+  title={`${site.name} | ${site.tagline}`}
+  description={site.description}
+>
+  <Navbar />
+
+  <main id="contenido">
+    <Hero />
+    <Marquee />
+    <StatsSection />
+    <About />
+    <Services />
+    <Trainers />
+    <Features />
+    <Pricing />
+    <Gallery />
+    <Testimonials />
+    <Faq />
+    <Contact />
+  </main>
+
+  <Footer />
+  <FloatingActions />
+</Layout>

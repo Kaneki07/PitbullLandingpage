@@ -1,0 +1,144 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../config/site';
+
+const benefits = [
+  'Acceso ilimitado a todas las áreas',
+  'Clases grupales incluidas',
+  'Asesoría de nuestros entrenadores de planta',
+  'Horarios flexibles',
+  'Sin costos ocultos',
+];
+---
+
+<section id="precios" class="relative overflow-hidden py-20 sm:py-28">
+  <div
+    class="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-brand-red/10 blur-[120px]"
+  >
+  </div>
+
+  <div class="container-x">
+    <SectionHeading
+      eyebrow="Planes y precios"
+      title="Una sola membresía, todo incluido"
+      subtitle="La inscripción y tu primera mensualidad se pagan juntas. Después solo pagas tu mensualidad."
+    />
+
+    <div
+      class="reveal mx-auto mt-12 max-w-4xl overflow-hidden rounded-3xl border border-brand-red/50 bg-gradient-to-br from-surface-2 via-surface to-ink shadow-glow-red"
+    >
+      <div class="grid lg:grid-cols-2">
+        <div class="relative p-8 sm:p-10">
+          <div
+            class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-red/20 blur-3xl"
+          >
+          </div>
+
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-brand-red px-3 py-1 text-[0.6rem] font-bold uppercase tracking-widest text-white"
+          >
+            Membresía
+          </span>
+
+          <h3 class="mt-5 text-2xl uppercase text-white">Plan American Pitbull</h3>
+          <p class="mt-2 text-sm text-light/55">
+            Inscripción y primera mensualidad en un solo pago.
+          </p>
+
+          <div class="mt-7 rounded-2xl border border-white/10 bg-ink/60 p-5">
+            <p
+              class="text-[0.62rem] font-bold uppercase tracking-[0.24em] text-brand-red-bright"
+            >
+              Primer pago
+            </p>
+            <p class="mt-1 font-display text-6xl leading-none text-white">
+              ${site.pricing.firstPayment}
+            </p>
+
+            <div class="mt-4 space-y-1.5 text-xs text-light/60">
+              <div class="flex items-center justify-between gap-3">
+                <span>Inscripción única</span>
+                <span class="font-semibold text-light/85">
+                  ${site.pricing.registration}
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span>Primera mensualidad</span>
+                <span class="font-semibold text-light/85">
+                  ${site.pricing.monthly}
+                </span>
+              </div>
+              <div
+                class="flex items-center justify-between gap-3 border-t border-white/10 pt-2"
+              >
+                <span class="font-semibold text-white">Total primer pago</span>
+                <span class="font-display text-lg text-brand-red-bright">
+                  ${site.pricing.firstPayment}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-4 flex items-center justify-between rounded-xl border border-line bg-surface px-5 py-4"
+          >
+            <span class="text-sm text-light/60">Después pagas</span>
+            <span class="font-display text-2xl text-white">
+              ${site.pricing.monthly}<span
+                class="font-sans text-xs font-medium text-light/50"> / mes</span
+              >
+            </span>
+          </div>
+
+          <a
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary mt-6 w-full"
+          >
+            <Icon name="whatsapp" size={18} fill="currentColor" strokeWidth={0} />
+            Inscríbete ahora
+          </a>
+        </div>
+
+        <div class="border-t border-line p-8 sm:p-10 lg:border-l lg:border-t-0">
+          <h3 class="text-xs font-bold uppercase tracking-[0.24em] text-white">
+            Tu membresía incluye
+          </h3>
+
+          <ul class="mt-6 space-y-4">
+            {
+              benefits.map((benefit) => (
+                <li class="flex items-start gap-3 text-sm text-light/80">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red/15 text-brand-red-bright">
+                    <Icon name="check" size={14} strokeWidth={3} />
+                  </span>
+                  {benefit}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-8 rounded-xl border border-brand-blue/30 bg-brand-blue/10 p-4">
+            <p class="flex items-start gap-2 text-xs leading-relaxed text-light/65">
+              <Icon
+                name="calendar"
+                size={16}
+                class="mt-0.5 shrink-0 text-brand-blue-bright"
+              />
+              El primer pago es de ${site.pricing.firstPayment} (inscripción de
+              ${site.pricing.registration} + primera mensualidad de
+              ${site.pricing.monthly}). A partir del segundo mes pagas
+              ${site.pricing.monthly} {site.pricing.currency}.
+            </p>
+          </div>
+
+          <p class="mt-4 text-[0.65rem] uppercase tracking-widest text-light/40">
+            Precios en {site.pricing.currency}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+
+const { title, description } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthClub',
+  name: site.name,
+  description: site.description,
+  slogan: site.tagline,
+  image: '/logos/LogoAmericanPitbullGymBlanco.jpeg',
+  telephone: site.whatsappNumber,
+  sameAs: [site.instagram, site.whatsapp],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: site.whatsappNumber,
+    contactType: 'customer service',
+    url: site.whatsapp,
+    availableLanguage: ['Spanish'],
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '06:00',
+      closes: '21:00',
+    },
+  ],
+  priceRange: '$30 - $35',
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      name: 'Primer pago (inscripción + primera mensualidad)',
+      price: site.pricing.firstPayment,
+      priceCurrency: site.pricing.currency,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Mensualidad',
+      price: site.pricing.monthly,
+      priceCurrency: site.pricing.currency,
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content={site.name} />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logos/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/logos/LogoAmericanPitbullGymBlanco.jpeg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/logos/LogoAmericanPitbullGymBlanco.jpeg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content={`Logo de ${site.name}`} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/logos/LogoAmericanPitbullGymBlanco.jpeg" />
+    <meta name="twitter:image:alt" content={`Logo de ${site.name}`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
+  </head>
+
+  <body class="bg-ink text-light antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-red focus:px-5 focus:py-3 focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+
+    <script>
+      const reveals = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>
